@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>조영식의 방송부 지원서 (모의 페이지)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--ink:#101a24;--mute:#5a6775;--line:#d6dce2;--acc:#2a45f5;--accink:#fff;--card:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161d;--ink:#eef2f6;--mute:#9aa7b4;--line:#27323d;--acc:#7f93ff;--accink:#10161d;--card:#18212a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161d;--ink:#eef2f6;--mute:#9aa7b4;--line:#27323d;--acc:#7f93ff;--accink:#10161d;--card:#18212a;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.7}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+nav{display:flex;gap:20px;align-items:center}
+nav a{text-decoration:none;color:var(--mute);font-size:15px}
+nav a:hover{color:var(--ink)}
+.logo{font-weight:900;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.theme{border:1px solid var(--line);background:none;color:var(--ink);border-radius:20px;padding:4px 12px;font-size:14px}
+.hero{padding:96px 0 72px}
+.hero h1{font-size:clamp(40px,9vw,88px);line-height:1.12;font-weight:900;margin:0 0 28px;letter-spacing:-.03em;word-break:keep-all}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--acc) 35%,transparent) 62%)}
+.hero p{max-width:34em;font-size:19px;color:var(--mute);margin:0 0 32px;word-break:keep-all}
+.btn{display:inline-block;background:var(--acc);color:var(--accink);padding:12px 22px;border-radius:8px;font-weight:700;text-decoration:none;border:0}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;margin:0 0 28px;letter-spacing:-.02em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{border:1px solid var(--line);background:none;color:var(--ink);padding:6px 16px;border-radius:20px;font-size:15px}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.proj h3{margin:0 0 6px;font-size:19px}
+.proj p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.proj .tag{font-size:13px;color:var(--acc);font-weight:700}
+.proj[hidden]{display:none}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.about p{margin:0 0 16px;word-break:keep-all}
+.skills{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.skills span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 12px;font-size:15px}
+.mail{font-size:clamp(22px,5vw,40px);font-weight:800;word-break:break-all}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#toast{color:var(--acc);font-weight:700;min-height:1.6em}
+footer{padding:32px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:700px){.about{grid-template-columns:1fr}nav a.hide{display:none}.hero{padding:64px 0 48px}}
+
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+#gate[hidden]{display:none}
+#gate .card{max-width:520px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px}
+#gate h2{font-size:24px;margin:0 0 14px}
+#gate p{margin:0 0 14px;word-break:keep-all}
+#gate ul{margin:0 0 18px;padding-left:20px;color:var(--mute)}
+#gate li{margin-bottom:4px;word-break:keep-all}
+#gate li b{color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:center;margin:0 0 18px;font-weight:700;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+#go:disabled{opacity:.45;cursor:not-allowed}
+#gerr{color:#d33;margin-top:12px;min-height:1.4em;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top">조영식 · 방송부 지원서</a>
+  <nav>
+    <a class="hide" href="#work">작업</a><a class="hide" href="#about">소개</a><a href="#contact">연락</a>
+    <button class="theme" id="theme" aria-label="화면 모드 바꾸기">🌓 모드</button>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <h1>조영식의<br><em>방송부 지원서</em></h1>
+  <p>2학년 1반 · 모의 지원서 페이지</p>
+  <p style="font-size:15px;color:var(--mute)">이 페이지는 실제 학교 방송부 지원서가 아닌 모의 페이지입니다.</p>
+  <a class="btn" href="#application">지원서 보기</a>
+</div>
+<section id="application"><div class="wrap">
+  <h2>지원서 (모의)</h2>
+  <div class="grid">
+    <article class="proj"><h3>이름</h3><p>조영식</p></article>
+    <article class="proj"><h3>학년 / 반</h3><p>2학년 1반</p></article>
+    <article class="proj"><h3>지원 분야</h3><p>방송부 (모의)</p></article>
+  </div>
+  <p style="margin-top:24px;color:var(--mute)">이 페이지의 지원서 내용은 예시이며 실제 지원이나 제출 절차가 아닙니다.</p>
+</div></section>
+</main>
+<footer><div class="wrap">모의 페이지 · 실제 방송부 지원서가 아닙니다.</div></footer>
+
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="card">
+  <h2 id="gt">접속 정보 확인 안내</h2>
+  <p>인증 과정에서 접속 IP 주소, 통신사, 국가 및 대략적인 지역 위치(IP 기반 추정)가 기록되며, 지정된 대상에게 공유될 수 있습니다. IP 지역 조회를 위해 방문자의 IP가 외부 조회 서비스에 전달됩니다. 이 페이지는 실제 방송부 지원서가 아닌 모의 페이지입니다.</p>
+  <ul>
+    <li><b>수집 항목:</b> 접속 IP, 통신사(ISP), 접속 국가·지역</li>
+    <li><b>공유 범위:</b> 지정된 대상 (외부·불특정 다수 유출 금지)</li>
+    <li><b>보유 기간:</b> 확인 완료 또는 요청 시 파기. 최대 보관 기간은 30일입니다.</li>
+  </ul>
+  <p>위 내용에 동의하면 체크 후 진행해 주세요.</p>
+  <label class="chk"><input type="checkbox" id="agree"> 위 내용에 동의합니다 (모의 페이지)</label>
+  <button class="btn" id="go" disabled>동의하고 진행</button>
+  <div id="gerr" role="alert"></div>
+</div></div>
+<script>
+(function(){
+  var root=document.documentElement;
+  try{var t=localStorage.getItem("theme");if(t)root.setAttribute("data-theme",t)}catch(e){}
+
+  var themeBtn=document.getElementById("theme");
+  if(themeBtn){
+    themeBtn.onclick=function(){
+      var dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
+      var next=dark?"light":"dark";
+      root.setAttribute("data-theme",next);
+      try{localStorage.setItem("theme",next)}catch(e){}
+    };
+  }
+
+  var tabs=document.querySelectorAll(".tab"),cards=document.querySelectorAll(".proj");
+  if(tabs.length&&cards.length){
+    tabs.forEach(function(b){b.onclick=function(){
+      tabs.forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+      cards.forEach(function(c){c.hidden=!(b.dataset.f==="all"||c.dataset.c===b.dataset.f)});
+    }});
+  }
+
+  var copyBtn=document.getElementById("copy"),emailEl=document.getElementById("email"),toast=document.getElementById("toast");
+  if(copyBtn&&emailEl){
+    copyBtn.onclick=function(){
+      var m=emailEl.textContent;
+      function done(ok){if(toast){toast.textContent=ok?"복사했어요":"복사하지 못했어요. 직접 선택해 주세요";setTimeout(function(){toast.textContent=""},2200)}}
+      try{navigator.clipboard.writeText(m).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+    };
+  }
+
+  var gate=document.getElementById("gate"),agree=document.getElementById("agree"),go=document.getElementById("go"),gerr=document.getElementById("gerr");
+  var parts=[document.querySelector("header"),document.querySelector("main"),document.querySelector("footer")];
+  function lock(on){document.documentElement.style.overflow=on?"hidden":"";parts.forEach(function(p){if(p)p.inert=on})}
+  var ok=false;try{ok=localStorage.getItem("verified")==="1"}catch(e){}
+  if(ok){if(gate)gate.hidden=true;lock(false)}else{lock(true)}
+  if(agree&&go){
+    agree.onchange=function(){go.disabled=!agree.checked};
+    go.onclick=function(){
+      if(!agree.checked)return;
+      go.disabled=true;go.textContent="확인 중…";if(gerr)gerr.textContent="";
+      fetch("/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({consent:true,page:location.pathname})})
+        .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);try{localStorage.setItem("verified","1")}catch(e){}if(gate)gate.hidden=true;lock(false)})
+        .catch(function(){if(gerr)gerr.textContent="전송하지 못했어요. 잠시 후 다시 눌러주세요.";go.disabled=false;go.textContent="동의하고 진행"});
+    };
+  }
+})();
+</script>
+</body>
+</html>
